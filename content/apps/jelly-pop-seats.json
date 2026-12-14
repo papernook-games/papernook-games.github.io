@@ -1,0 +1,18 @@
+{
+  "order": 1,
+  "slug": "jelly-pop-seats",
+  "name": "Jelly Pop Seats",
+  "package": "com.papernook.jellybean",
+  "status": "live",
+  "genre": "free-to-play casual puzzle game",
+  "store": "Google Play",
+  "audience": "13+",
+  "ads": { "admob": true, "applovin": false, "wechat": false },
+  "iap": true,
+  "analytics": "firebase",
+  "analytics_default": "off",
+  "crashlytics": true,
+  "virtual_items": "The App includes virtual items such as coins, gacha tickets, stars, hats and decorations, and a random-item \u201cgacha\u201d mechanic. Odds are displayed in the App (Common 70% / Rare 25% / Legend 5%, with a guaranteed Rare or better within 10 pulls).",
+  "note": "Progress is stored on your device with an integrity check; it is not uploaded to our servers.",
+  "unityProject": "D:\\Dev\\JellyBeanSeat\\JellyBeanSeats"
+}

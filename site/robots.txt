@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://papernook-games.github.io/sitemap.xml

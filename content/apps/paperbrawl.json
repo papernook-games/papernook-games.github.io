@@ -1,0 +1,18 @@
+{
+  "order": 2,
+  "slug": "paperbrawl",
+  "name": "PaperBrawl",
+  "package": "com.papernook.paperbrawl",
+  "status": "in-development",
+  "genre": "free-to-play paper-craft brawler",
+  "store": "Google Play",
+  "audience": "13+",
+  "ads": { "admob": true, "applovin": true, "wechat": true },
+  "iap": true,
+  "analytics": "firebase",
+  "analytics_default": "on",
+  "crashlytics": true,
+  "virtual_items": "The App includes virtual items and currency such as glitter, energy, ink, scraps and cosmetic items. Where an item is obtained through a random-item mechanic, the odds are displayed in the App before you spend anything.",
+  "note": "Not released yet. This page is published ahead of launch so the store listing and in-app links resolve from day one.",
+  "unityProject": "D:\\Dev2\\PaperBrawl\\PaperBrawl\\PaperBrawl"
+}
