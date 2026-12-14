@@ -5,7 +5,9 @@
 
 - 站点是**发行商级别**的：`/privacy/`、`/terms/` 是全工作室总政策，**每款游戏一个子路径**。
 - `app-ads.txt` **只有一份**，永远在根目录（AdMob 只认 developer website 的根）。新增游戏**不需要**动它。
-- `site/` 是生成产物，直接推 GitHub，不要手改。
+- `docs/` 是生成产物，直接推 GitHub，不要手改。**目录名必须是 `docs`**——GitHub Pages
+  从分支发布时只允许根目录 `/` 或 `/docs` 两种，所以生成物放在 `docs/`，Pages 的
+  Source 就是 `main` + `/docs`，仓库根目录的 `content/`、`build.py` 不会被公开。
 
 ## 目录
 
@@ -18,9 +20,9 @@ GitHubPrivacy/
 │  │  └─ paperbrawl.json   # 新增游戏 = 复制一个 json 改内容
 │  ├─ privacy.md           # 隐私政策正文（所有游戏共用，含占位符）
 │  └─ terms.md             # 服务条款正文（所有游戏共用）
-├─ build.py                # 生成 site/
+├─ build.py                # 生成 docs/
 ├─ deploy.ps1              # 构建 + 提交 + 推送（会提示输入 GitHub token）
-└─ site/                   # 生成结果（提交进 git，Pages 直接托管）
+└─ docs/                   # 生成结果（提交进 git，Pages 直接托管）
 ```
 
 ## 日常操作
@@ -29,7 +31,7 @@ GitHubPrivacy/
 
 ```powershell
 cd D:\Dev2\GitHubPrivacy
-python build.py      # 只生成，不推送；可以先打开 site\index.html 看效果
+python build.py      # 只生成，不推送；可以先打开 docs\index.html 看效果
 .\deploy.ps1         # 构建 + commit + push，回车时按提示粘贴 GitHub token
 ```
 

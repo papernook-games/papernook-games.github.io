@@ -1,7 +1,10 @@
-"""Build the Papernook Games legal site (multi-app) into ./site.
+"""Build the Papernook Games legal site (multi-app) into ./docs.
 
 Source of truth: content/studio.json + content/apps/*.json + content/privacy.md + content/terms.md
-Output:          site/  (committed and served by GitHub Pages, branch main, folder /)
+Output:          docs/  (committed; GitHub Pages publishes branch main, folder /docs)
+
+The folder must be named `docs` because GitHub Pages only accepts `/` or `/docs`
+as the publishing folder for a branch — see README.
 
 Run:  python build.py
 """
@@ -15,7 +18,7 @@ import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 
 # --------------------------------------------------------------------------- #
 # Markdown -> HTML (paragraph / list / table aware, tolerant of hard wraps)
