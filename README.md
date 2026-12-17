@@ -89,7 +89,7 @@ GitHub → Settings → Developer settings → Personal access tokens → Tokens
 
 | 游戏 | 包名 | 政策地址 | 状态 |
 |---|---|---|---|
-| Jelly Pop Seats | `com.papernook.jellybean` | `/apps/jelly-pop-seats/privacy/` | 即将上架 |
+| Jelly Pop Seats | `com.papernook.jellypopseat` | `/apps/jelly-pop-seats/privacy/` | 即将上架 |
 | PaperBrawl | `com.papernook.paperbrawl` | `/apps/paperbrawl/privacy/` | 开发中 |
 
 PaperBrawl 上线前待确认：
