@@ -539,19 +539,57 @@ def terms_body(app: dict | None) -> str:
             "Our games may include virtual items and virtual currency, and some include a random-item "
             "\u201cgacha\u201d mechanic. Odds, where they apply, are displayed in the App before you spend anything."
         )
+        ads_on = any(a["ads"].get("admob") or a["ads"].get("applovin") for a in APPS)
+        third_party = ["app store billing"]
+        if any(a["ads"].get("admob") for a in APPS):
+            third_party.append("Google Mobile Ads")
+        if any(a["ads"].get("applovin") for a in APPS):
+            third_party.append("AppLovin")
+        if any(a.get("analytics") == "firebase" or a.get("crashlytics") for a in APPS):
+            third_party.append("Firebase")
+        services = ", ".join(third_party)
+        ads_section = (
+            "The App may show video ads, including optional rewarded videos that give you in-game rewards, and "
+            "interstitial ads. Where the App offers a \"Remove Ads\" purchase, it removes interstitial ads; rewarded "
+            "videos remain optional. Where required by law, we ask for your consent before using your data for "
+            "personalised ads; if you decline, you may still see non-personalised ads. See the Privacy Policy for "
+            "details."
+        ) if ads_on else "The App does not show advertisements."
     else:
         heading = "Terms of Service — " + app["name"]
         subject = (
             "<p>These Terms cover <strong>{name}</strong> (<code>{package}</code>). The studio-wide version is at "
             "<a href=\"/terms/\">/terms/</a>.</p>"
         ).format(name=html.escape(app["name"]), package=html.escape(app["package"]))
+        ads_on = bool(app["ads"].get("admob") or app["ads"].get("applovin"))
         game_intro = (
-            "{name} is a {genre}. We may add, change or remove features, levels, virtual items or advertising at any "
-            "time."
+            "{name} is a {genre}. We may add, change or remove features, levels or virtual items at any time."
         ).format(name=app["name"], genre=app["genre"])
+        if ads_on:
+            game_intro = (
+                "{name} is a {genre}. We may add, change or remove features, levels, virtual items or advertising at "
+                "any time."
+            ).format(name=app["name"], genre=app["genre"])
         items_intro = app["virtual_items"]
+        third_party = ["app store billing"]
+        if app["ads"].get("admob"):
+            third_party.append("Google Mobile Ads")
+        if app["ads"].get("applovin"):
+            third_party.append("AppLovin")
+        if app.get("analytics") == "firebase" or app.get("crashlytics"):
+            third_party.append("Firebase")
+        services = ", ".join(third_party)
+        ads_section = (
+            "The App may show video ads, including optional rewarded videos that give you in-game rewards, and "
+            "interstitial ads. Where the App offers a \"Remove Ads\" purchase, it removes interstitial ads; rewarded "
+            "videos remain optional. Where required by law, we ask for your consent before using your data for "
+            "personalised ads; if you decline, you may still see non-personalised ads. See the Privacy Policy for "
+            "details."
+        ) if ads_on else "The App does not show advertisements."
 
     tokens = {
+        "advertising": ads_section,
+        "third_parties": services,
         "effective_date": EFFECTIVE,
         "studio_name": STUDIO_NAME,
         "operator": OPERATOR,

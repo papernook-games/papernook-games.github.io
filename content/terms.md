@@ -25,12 +25,12 @@ We may suspend or terminate access to the App for violations of these Terms.
 
 ## 4. Purchases
 
-- In-app purchases (for example "Remove Ads", currency packs) are processed by the app store you use and charged to
-  your payment method on that store. We never receive your card details.
-- **Non-consumable** purchases (for example Remove Ads) are linked to your store account and can be restored on the
-  same or another device using **Settings → Restore purchases**, or the restore button in the shop where the App
-  has one.
-- **Consumable** purchases (currency packs) are delivered once and are not restored after reinstalling.
+- In-app purchases are processed by the app store you use and charged to your payment method on that store. We
+  never receive your card details. The App's store page and purchase screen list the items available.
+- **Non-consumable** purchases (for example a one-time unlock or "Remove Ads") are linked to your store account and
+  can be restored on the same or another device using **Settings → Restore purchases**, or the restore button in the
+  shop where the App has one.
+- **Consumable** purchases (for example currency packs) are delivered once and are not restored after reinstalling.
 - Prices are shown in the App before you confirm a purchase in the store. Prices may vary by country.
 - Refunds are handled by the store according to its policy. Except where required by law, purchases are
   non-refundable.
@@ -39,16 +39,12 @@ We may suspend or terminate access to the App for violations of these Terms.
 
 ## 5. Advertising
 
-The App may show video ads, including optional rewarded videos that give you in-game rewards, and interstitial ads.
-Where the App offers a "Remove Ads" purchase, it removes interstitial ads; rewarded videos remain optional. Where
-required by law, we ask for your consent before using your data for personalised ads; if you decline, you may still
-see non-personalised ads. See the Privacy Policy for details.
+{{advertising}}
 
 ## 6. Availability and changes
 
 We strive to keep the App available at all times but do not guarantee it. We may release updates that change or
-remove features. Some features rely on third-party services (app store billing, Firebase, ad providers) that we do
-not control.
+remove features. Some features rely on third-party services ({{third_parties}}) that we do not control.
 
 ## 7. Disclaimers
 
