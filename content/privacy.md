@@ -15,8 +15,8 @@ servers.
 
 - Operate the game and save your progress on the device.
 - Understand how the game is played, where analytics is enabled, so we can improve levels and features.
-- Show ads and keep them appropriate to your consent choices.
-- Detect and fix crashes.
+- Show ads and keep them appropriate to your consent choices, in Apps that include advertising.
+- Detect and fix crashes, where crash reporting is used.
 - Prevent fraud and abuse (for example, verifying that purchases and saved data have not been tampered with).
 
 We do **not** sell your personal information.
@@ -25,31 +25,19 @@ We do **not** sell your personal information.
 
 Where the GDPR or UK GDPR applies, we process the data above on the following bases:
 
-- **Consent** for analytics events, and for storing or accessing information on your device for personalised
-  advertising. Analytics is opt-in, or switchable off, in every App — see the App's page. You can change both
-  choices at any time in **Settings** (Analytics, and Privacy options where shown), and you can withdraw ad
+- **Consent** for analytics events where the App uses analytics, and for storing or accessing information on your
+  device for personalised advertising where the App shows ads. The App's page states what applies. You can change
+  these choices at any time in **Settings** (Analytics, and Privacy options where shown), and you can withdraw ad
   consent by emailing us.
 - **Legitimate interest** in keeping the game secure and working: crash reporting, fraud prevention and
-  non-personalised advertising.
+  non-personalised advertising, where applicable.
 - **Contract performance** for delivering purchases you make through Google Play.
 
 ## 4. Sharing with service providers
 
-We use the third parties below, as applicable to the App you use. Their own privacy policies govern their
-processing:
+The third parties that apply to this App are listed below. Their own privacy policies govern their processing:
 
-| Provider | Purpose | Role | Policy |
-|---|---|---|---|
-| Google LLC (Firebase Analytics, Remote Config, Crashlytics) | Analytics where enabled, remote configuration, crash reporting | Processor acting on our instructions | https://firebase.google.com/support/privacy |
-| Google LLC (AdMob / Google Mobile Ads, User Messaging Platform) | Advertising and consent management | Independent controller for advertising | https://policies.google.com/technologies/ads |
-| AppLovin Corporation (AppLovin MAX / AppLovin ads) | Advertising, where the App uses AppLovin as its ad provider | Independent controller for advertising | https://www.applovin.com/privacy/ |
-| Google Play | Billing and purchase delivery | Independent controller | https://policies.google.com/privacy |
-
-For advertising, Google, AppLovin and their ad partners may collect your IP address, advertising ID, device
-information and ad interactions, and may combine them with data from other apps and sites to personalise and
-measure ads. See "How Google uses information from sites or apps that use our services"
-(https://policies.google.com/technologies/partner-sites) and Google's ad settings (https://adssettings.google.com),
-where you can control personalised advertising.
+@@PROVIDER_TABLE@@
 
 We may also disclose information if required by law, or to protect our rights and our users' safety.
 
@@ -69,31 +57,18 @@ ask that the App no longer be used by that child.
 
 ## 7. Your choices and rights
 
-- **Analytics:** Switch analytics on or off at any time in **Settings → Analytics**. Turning it off stops new
-  events from being sent and deletes events still waiting to be sent on the device. Whether it starts on or off is
-  stated on the App's page.
-- **Ads and consent:** In the EEA, the UK and Switzerland the App asks for your consent before using your data for
-  personalised advertising. If you do not consent, you may still see non-personalised ads. You can change your
-  choice later in **Settings → Privacy options** (shown where the law requires it) or by emailing us. You can also
-  reset or delete your advertising ID in the Android system settings, and control personalised ads at
-  https://adssettings.google.com.
-- **US state privacy rights:** Depending on your state (for example California under the CCPA/CPRA), you may have
-  the right to know, access, correct or delete personal information, and to opt out of the "sale" or "sharing" of
-  personal information. We do not sell personal information for money. Personalised advertising may count as
-  "sharing" under some state laws; you can opt out through the privacy choices form shown in the App where
-  required, or by emailing us. We do not use sensitive personal information for advertising.
+@@CHOICES@@
+
 - **Access, correction, deletion, objection, portability:** Depending on where you live you may have these rights.
-  Because we do not have accounts, local data can be deleted by uninstalling the App. For analytics or crash data
-  held by our providers, email us at {{email}}; those records are keyed to random installation IDs and may not be
-  linkable to you, in which case we will explain what we can and cannot do. We respond within 30 days.
+Because we do not have accounts, local data can be deleted by uninstalling the App. Where the App uses third-party
+services, email us at {{email}} about records they hold; those records may not be linkable to you, in which case we
+will explain what we can and cannot do. We respond within 30 days.
 
 ## 8. Data retention
 
-- **Firebase Analytics:** 2 months by default; up to 14 months only if a longer retention period is configured in
-  Firebase.
-- **Firebase Crashlytics:** about 90 days.
-- **Advertising data:** retained by Google and AppLovin under their own policies.
-- **Purchase records:** kept by Google Play under its policies.
+@@RETENTION@@
+
+- **Subscription or purchase records (where the App offers purchases):** kept by Google Play under its policies.
 - **Local game data and settings:** kept on your device until you uninstall the App or clear its data.
 
 ## 9. Security

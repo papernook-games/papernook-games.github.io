@@ -197,9 +197,14 @@ def data_table(app: dict) -> str:
             "Which in-app products were bought (product ID, price, currency shown at purchase) and their status",
             "Deliver purchases, restore them, answer support requests", "Google Play Billing",
         ))
+    settings_desc = "Sound on/off, language, vibration and control preferences"
+    if analytics:
+        settings_desc += ", analytics on/off"
+    if ads:
+        settings_desc += ', "Remove Ads" entitlement'
     rows.append((
         "Settings",
-        "Sound on/off, analytics on/off, \"Remove Ads\" entitlement",
+        settings_desc,
         "Remember your preferences", "Stored locally on your device",
     ))
     rows.append((
@@ -230,6 +235,132 @@ def analytics_paragraph(app: dict) -> str:
         "in <strong>Settings &rarr; Analytics</strong>. If you never turn it on, the App only uses the data needed "
         "to serve ads, process purchases and report crashes.</p>"
     )
+
+
+def privacy_blocks(apps: list[dict]) -> dict[str, str]:
+    """Per-App conditional policy fragments (providers / user choices / retention)."""
+    analytics = any(a.get("analytics") == "firebase" for a in apps)
+    crash = any(bool(a.get("crashlytics")) for a in apps)
+    admob = any(a["ads"].get("admob") for a in apps)
+    applovin = any(a["ads"].get("applovin") for a in apps)
+    ads = admob or applovin
+
+    rows: list[tuple[str, str, str]] = []
+    if analytics or crash:
+        purposes = []
+        if analytics:
+            purposes.append("analytics where enabled and remote configuration")
+        if crash:
+            purposes.append("crash reporting")
+        rows.append((
+            "Google LLC (Firebase Analytics, Remote Config, Crashlytics)",
+            "; ".join(purposes).capitalize(),
+            "Processor acting on our instructions",
+            "https://firebase.google.com/support/privacy",
+        ))
+    if admob:
+        rows.append((
+            "Google LLC (AdMob / Google Mobile Ads, User Messaging Platform)",
+            "Advertising and consent management",
+            "Independent controller for advertising",
+            "https://policies.google.com/technologies/ads",
+        ))
+    if applovin:
+        rows.append((
+            "AppLovin Corporation (AppLovin MAX / AppLovin ads)",
+            "Advertising",
+            "Independent controller for advertising",
+            "https://www.applovin.com/privacy/",
+        ))
+    rows.append((
+        "Google Play",
+        "Billing and purchase delivery",
+        "Independent controller",
+        "https://policies.google.com/privacy",
+    ))
+    table = (
+        "<table><thead><tr><th>Provider</th><th>Purpose</th><th>Role</th><th>Policy</th></tr></thead><tbody>"
+        + "".join(
+            "<tr><td>{}</td><td>{}</td><td>{}</td><td><a href=\"{}\" rel=\"noopener\">{}</a></td></tr>".format(
+                html.escape(name), html.escape(purpose), html.escape(role), url, url)
+            for name, purpose, role, url in rows
+        )
+        + "</tbody></table>"
+    )
+    if ads:
+        partners = []
+        if admob:
+            partners.append("Google")
+        if applovin:
+            partners.append("AppLovin")
+        partner_names = " and ".join(partners)
+        ad_note = (
+            "<p>For advertising, " + partner_names + " and their ad partners may collect your IP address, advertising "
+            "ID, device information and ad interactions, and may combine them with data from other apps and sites to "
+            "personalise and measure ads. See \"How Google uses information from sites or apps that use our "
+            "services\" (https://policies.google.com/technologies/partner-sites) and Google's ad settings "
+            "(https://adssettings.google.com), where you can control personalised advertising.</p>"
+        )
+    else:
+        ad_note = (
+            "<p>This App does not include an advertising or analytics SDK. The only third-party service used is "
+            "Google Play Billing, to process in-app purchases.</p>"
+        )
+    provider_table = table + ad_note
+
+    choices: list[str] = []
+    if analytics:
+        choices.append(
+            "- **Analytics:** Switch analytics on or off at any time in **Settings → Analytics**. Turning it off "
+            "stops new events from being sent and deletes events still waiting to be sent on the device. Whether it "
+            "starts on or off is stated on the App's page."
+        )
+    if ads:
+        choices.append(
+            "- **Ads and consent:** In the EEA, the UK and Switzerland the App asks for your consent before using "
+            "your data for personalised advertising. If you do not consent, you may still see non-personalised ads. "
+            "You can change your choice later in **Settings → Privacy options** (shown where the law requires it) or "
+            "by emailing us. You can also reset or delete your advertising ID in the Android system settings, and "
+            "control personalised ads at https://adssettings.google.com."
+        )
+        choices.append(
+            "- **US state privacy rights:** Depending on your state (for example California under the CCPA/CPRA), "
+            "you may have the right to know, access, correct or delete personal information, and to opt out of the "
+            "\"sale\" or \"sharing\" of personal information. We do not sell personal information for money. "
+            "Personalised advertising may count as \"sharing\" under some state laws; you can opt out through the "
+            "privacy choices form shown in the App where required, or by emailing us. We do not use sensitive "
+            "personal information for advertising."
+        )
+    if choices:
+        choices_html = convert("\n".join(choices))
+    else:
+        choices_html = (
+            "<p><strong>Analytics and ads:</strong> This App does not send gameplay analytics and does not show ads. "
+            "There are no analytics or advertising consent choices to manage in the App.</p>"
+        )
+
+    retention: list[str] = []
+    if analytics:
+        retention.append(
+            "- **Firebase Analytics:** 2 months by default; up to 14 months only if a longer retention period is "
+            "configured in Firebase."
+        )
+    if crash:
+        retention.append("- **Firebase Crashlytics:** about 90 days.")
+    if ads:
+        ad_partners = " and ".join(x for x in (["Google"] if admob else []) + (["AppLovin"] if applovin else []))
+        retention.append("- **Advertising data:** retained by " + ad_partners + " under their own policies.")
+    retention_html = "<ul>" + "".join(
+        "<li>" + inline(x[2:]) + "</li>" for x in retention
+    ) + "</ul>" if retention else (
+        "<p>This App does not create analytics, crash-reporting or advertising records on third-party servers.</p>"
+    )
+
+    return {
+        "provider_table": provider_table,
+        "choices": choices_html,
+        "retention": retention_html,
+    }
 
 
 def apps_table(link_page: str = "index") -> str:
@@ -338,10 +469,11 @@ def privacy_body(app: dict | None) -> str:
                 + ".</p>"
             ),
             "analytics_paragraph": (
-                "<p><strong>Analytics is opt-in in Jelly Pop Seats and currently on by default in PaperBrawl</strong> "
-                "(see each App's page). Where analytics is on by default you can switch it off in "
-                "<strong>Settings &rarr; Analytics</strong>; where it is off by default nothing is sent until you "
-                "turn it on. In the EEA, the UK and Switzerland we ask for your consent before analytics starts.</p>"
+                "<p><strong>Analytics is used only in Apps whose page says so</strong> (currently: "
+                + ", ".join(a["name"] for a in APPS if a.get("analytics") == "firebase")
+                + "). Where analytics is off by default nothing is sent until you turn it on; where it is on by "
+                "default you can switch it off in <strong>Settings &rarr; Analytics</strong>. In the EEA, the UK and "
+                "Switzerland we ask for your consent before analytics starts.</p>"
             ),
         }
     else:
@@ -377,9 +509,13 @@ def privacy_body(app: dict | None) -> str:
 
     # Raw HTML fragments are injected after conversion so the markdown escaper
     # does not turn the table into text.
+    blocks = privacy_blocks(APPS if app is None else [app])
     fragments = {
         "@@DATA_TABLE@@": tokens.pop("data_table"),
         "@@ANALYTICS@@": tokens.pop("analytics_paragraph"),
+        "@@PROVIDER_TABLE@@": blocks["provider_table"],
+        "@@CHOICES@@": blocks["choices"],
+        "@@RETENTION@@": blocks["retention"],
     }
     body = convert(fill(PRIVACY_MD, tokens))
     for sentinel, fragment in fragments.items():

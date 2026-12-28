@@ -1,0 +1,18 @@
+{
+  "order": 3,
+  "slug": "doodle-dawn",
+  "name": "PaperNook: Doodle Dawn",
+  "package": "com.papernook.paperbrawllegend",
+  "status": "in-development",
+  "genre": "premium paper-craft RPG adventure",
+  "store": "Google Play",
+  "audience": "13+",
+  "ads": { "admob": false, "applovin": false, "wechat": false },
+  "iap": true,
+  "analytics": "none",
+  "analytics_default": "off",
+  "crashlytics": false,
+  "virtual_items": "The App offers a one-time in-app purchase that unlocks the full game (Volumes 2–6, the complete main story and the endless Ink Abyss rift).",
+  "note": "Not released yet. This page is published ahead of launch so the store listing and in-app links resolve from day one.",
+  "unityProject": "D:\\Dev2\\PaperBrawl\\PaperBrawl_Legend\\PaperBrawl_Legend"
+}
